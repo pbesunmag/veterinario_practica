@@ -7,8 +7,6 @@ Algoritmo ejercicio_6
 	Para i <- 0 Hasta numero Con Paso 1 Hacer
 	Si i % 2 = 0
 		Escribir "El número " i, " es par."
-	SiNo
-		Escribir "El número " i, " es impar."
 	FinSi
 	
 FinPara

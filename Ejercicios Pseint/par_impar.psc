@@ -2,7 +2,7 @@ Algoritmo par_impar
 	
 	Definir numero Como Entero
 	
-	Escribir "Introduce un numero"
+	Escribir "Introduce un numero entero"
 	Leer numero
 	
 	Si numero % 2 = 0

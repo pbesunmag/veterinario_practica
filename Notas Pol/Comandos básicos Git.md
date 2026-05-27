@@ -23,7 +23,8 @@
 | nano                            |                                                                                          |                                                                                                                                                  |
 | cp                              | Copia archivos                                                                           | cp file.txt ./(carpeta donde quieras copiar)/fileCopiado.txt                                                                                     |
 | cp -r                           | Copia carpetas                                                                           | cp -r (nombre de carpeta)/                                                                                                                       |
-|                                 |                                                                                          |                                                                                                                                                  |
+| git push                        | sube los commit a la Nube                                                                |                                                                                                                                                  |
+| git pull                        | lo contrario a push                                                                      |                                                                                                                                                  |
 
 | Colores GIT      | Significado                         |
 | ---------------- | ----------------------------------- |

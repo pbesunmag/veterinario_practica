@@ -4,7 +4,7 @@ Algoritmo factorial
 
 	Escribir "Introduce un numero"
 	Leer numero
-	resultado <- numero
+	resultado <- 1
 	Para i <- numero Hasta 1 Con paso -1 Hacer
 		
 		resultado <- resultado * i
