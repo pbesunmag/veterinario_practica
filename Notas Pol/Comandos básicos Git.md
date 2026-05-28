@@ -25,6 +25,7 @@
 | cp -r                           | Copia carpetas                                                                           | cp -r (nombre de carpeta)/                                                                                                                       |
 | git push                        | sube los commit a la Nube                                                                |                                                                                                                                                  |
 | git pull                        | lo contrario a push                                                                      |                                                                                                                                                  |
+| git ignore                      | formato de archivo que no se sube                                                        | Se usa cuando no quieres compartir cierta información o archivos (tu contraseña, por ejemplo)                                                    |
 
 | Colores GIT      | Significado                         |
 | ---------------- | ----------------------------------- |
