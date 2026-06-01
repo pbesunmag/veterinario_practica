@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Comandos básicos Git.md",
+                "file": "Datos de Java.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Comandos básicos Git"
+              "title": "Datos de Java"
             }
           }
         ]
@@ -185,10 +185,14 @@
   },
   "active": "29e695cb1691edd4",
   "lastOpenFiles": [
+    "JAVA.md",
+    "Datos de Java.md",
+    "Comandos de Java.md",
+    "Comandos básicos Git.md",
+    "Java y Python.md",
     "Comandos para Data Base (DB).md",
     "2026-05-29.md",
     "Sin título 1.canvas",
-    "Comandos básicos Git.md",
     "PseInt.md",
     "2026-05-21.md",
     "Sin título.canvas",
@@ -206,7 +210,6 @@
     "![[IMG_20230227_123837_827.md",
     "Introducción mundo tecnológico.md",
     "DocumentaciónCurso.md",
-    "www.google.es.md",
-    "Java y Python.md"
+    "www.google.es.md"
   ]
 }
