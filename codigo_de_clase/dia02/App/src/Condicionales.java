@@ -26,14 +26,10 @@ public class Condicionales {
             }else{
                 System.out.println("Aprobado regular");
             }
-
         } else {
             System.out.println("No aprobado");
         }
 
-
         System.out.println("Fin");
-
-
     }
 }
