@@ -50,7 +50,7 @@ public class Calculadora {
 
             System.out.println("Cálculo realizado con éxito.");
             System.out.println("Presione S para continuar o cualquier otra tecla para salir.");
-            continuar = teclado.next().charAt(0);;
+            continuar = teclado.next().charAt(0);
 
         }while(Character.toUpperCase(continuar) == 'S');
 
