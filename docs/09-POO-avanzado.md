@@ -4,31 +4,43 @@
 
 ## Interfaces
 
-Una interfaz es un "tipo especial de clase" que se caracteriza por no poder presentar atributos (de forma normal) y que SÓLO puede poseer métodos abstractos, es decir, planteo de métodos sin su correspondiente implementación. Las interfaces permiten "simular" un concepto que no es posible en Java de forma nativa, que es la "herencia múltiple", dado que una clase puede implementar varias interfaces al mismo tiempo. Así como las clases abstractas buscan ser una plantilla general para sus clases hijas, las interfaces buscan ser plantillas de igual manera pero de sus COMPORTAMIENTOS (métodos).
+Una interfaz es un tipo de referencia independiente que define un contrato que otras clases pueden implementar. Las interfaces permiten "simular" un concepto que no es posible en Java de forma nativa, que es la "herencia múltiple", dado que una clase puede implementar varias interfaces al mismo tiempo.
 
 <br>
 
 ### Características de las Interfaces
 
 - Se definen con la palabra clave `interface`.
-- No pueden contener atributos (salvo los `static final`).
-- Una clase puede implementar múltiples interfaces.
-
-- Las interfaces no pueden contener implementaciones de métodos (hasta Java 8, cuando se introdujeron los métodos `default` y `static`)
-- Desde Java 9, pueden tener métodos privados.
-
-<br>
-
-### Ejemplo de una Interfaz
+- No pueden contener atributos de istancia.
+- Puede declarar constantes, que implícitamente son `public static final`
 
 ```java
-public interface Animal {
-    void hacerSonido();
+interface Config {
+    int MAX_USERS = 100; // equivale a public static final int MAX_USERS = 100;
 }
+```
 
-class Perro implements Animal {
-    public void hacerSonido() {
-        System.out.println("Guau guau");
+- Desde Java 8 puede contener:
+  - métodos abstractos (los tradicionales),
+  - métodos default con implementación,
+  - métodos static con implementación
+- Desde Java 9 puede contener:
+  - métodos private para reutilizar código interno entre métodos default y static.
+
+```java
+interface Saludo {
+    void hola(); // abstracto
+
+    default void despedida() {
+        System.out.println("Adiós");
+    }
+
+    static void info() {
+        System.out.println("Información");
+    }
+
+    private void ayuda() {
+        // uso interno
     }
 }
 ```
@@ -85,8 +97,8 @@ Una clase abstracta es una clase especial en Java que tiene la principal caracte
 Entre las principales características de las clases abstractas tenemos:
 
 - **Palabra clave abstract:** Se deben declarar como abstractas usando la palabra clave abstract antes de la palabra clave class.
-- **Métodos abstractos:** Puede tener tanto métodos abstractos como métodos implementados. Sin embargo, una clase abstracta debe tener de forma OBLIGATORIA al menos un método abstracto.
-- **Herencia:** Las clases concretas pueden extender (heredar) de una clase abstracta. Esto significa que las clases hijas deben proporcionar implementaciones de forma OBLIGATORIA para todos los métodos abstractos de la clase base abstracta mediante sobreescritura de métodos.
+- **Métodos abstractos:** Puede tener tanto métodos abstractos como métodos implementados.
+- **Herencia:** Las clases hijas que sean concretas deben implementar todos los métodos abstractos heredados. Si una subclase también se declara abstract, puede dejar algunos o todos esos métodos sin implementar.
 - No pueden ser instanciadas directamente.
 - Pueden contener atributos y constructores.
 
@@ -180,6 +192,103 @@ private String modelo;
 ### ¿Cuándo elegir clases abstractas y cuando interfaces?
 
 [![](./resources/clase-abstracta-vs-interface-2-screenshot.png)](https://youtu.be/riGDna9zme4)
+
+Una regla práctica que suele funcionar bien es la siguiente:
+
+- Usa una interfaz cuando quieras definir un contrato: es decir, especificar qué debe hacer una clase, sin imponer cómo debe hacerlo.
+- Usa una clase abstracta cuando quieras compartir código o estado común entre varias clases relacionadas.
+
+#### Usa una interfaz cuando hablas de capacidades
+
+Por ejemplo, si varias clases pueden enviar notificaciones:
+
+```java
+public interface Notificador {
+    void enviar(String mensaje);
+}
+```
+
+Luego cada clase implementa el comportamiento a su manera:
+
+```java
+public class EmailNotificador implements Notificador {
+    @Override
+    public void enviar(String mensaje) {
+        // enviar por email
+    }
+}
+
+public class SmsNotificador implements Notificador {
+    @Override
+    public void enviar(String mensaje) {
+        // enviar por SMS
+    }
+}
+```
+
+No importa de qué "familia" sean las clases; lo importante es que cumplen el contrato Notificador.
+
+#### Usa una clase abstracta cuando compartes una base común
+
+Imagina distintos tipos de empleados:
+
+```java
+public abstract class Empleado {
+    protected String nombre;
+
+    public Empleado(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public void fichar() {
+        System.out.println(nombre + " ha fichado.");
+    }
+
+    public abstract double calcularSalario();
+}
+```
+
+Las subclases heredan tanto el atributo nombre como el método fichar():
+
+```java
+public class Programador extends Empleado {
+    @Override
+    public double calcularSalario() {
+        return 3000;
+    }
+}
+```
+
+#### Un ejemplo muy típico
+
+Supón que tienes Perro, Gato y Pájaro.
+
+- Si todos comparten propiedades como nombre o edad y lógica común, una clase abstracta Animal tiene sentido.
+- Si además algunos pueden volar, puedes crear una interfaz Volador:
+
+```java
+public abstract class Animal {
+    protected String nombre;
+}
+
+public interface Volador {
+    void volar();
+}
+
+public class Pajaro extends Animal implements Volador {
+    @Override
+    public void volar() {
+        System.out.println("Estoy volando");
+    }
+}
+```
+
+Pregúntate:
+
+- ¿Estoy describiendo lo que una clase es? → normalmente una clase abstracta (Perro es un Animal).
+- ¿Estoy describiendo algo que una clase puede hacer? → normalmente una interfaz (Pájaro puede Volar, una impresora puede Imprimir, un servicio puede Autenticarse).
+
+En el desarrollo moderno con Java, es frecuente preferir interfaces para definir APIs y contratos, y reservar las clases abstractas para los casos en los que realmente existe código o estado común que merece ser reutilizado.
 
 <br>
 
