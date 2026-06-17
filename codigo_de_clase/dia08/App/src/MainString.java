@@ -27,6 +27,11 @@ public class MainString {
                     cadena = sc.nextLine();
                     System.out.println(StringUtils.stringLength(cadena));
                     break;
+                case 3:
+                    System.out.println("Introducir una cadena de texto:");
+                    cadena = sc.nextLine();
+                    System.out.println(StringUtils.consonantCount(cadena));
+                    break;
                 default:
                     System.out.println("Operación no valida!");
             }
@@ -42,5 +47,6 @@ public class MainString {
         System.out.println("0 - Salir");
         System.out.println("1 - isNullOrEmpty");
         System.out.println("2 - stringLength");
+        System.out.println("3 - consonantCount");
     }
 }
