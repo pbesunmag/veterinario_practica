@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/App/App.iml" filepath="$PROJECT_DIR$/App/App.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Colecciones/Colecciones.iml" filepath="$PROJECT_DIR$/Colecciones/Colecciones.iml" />
+      <module fileurl="file://$PROJECT_DIR$/App/Quiniela/Quiniela.iml" filepath="$PROJECT_DIR$/App/Quiniela/Quiniela.iml" />
+      <module fileurl="file://$PROJECT_DIR$/App/Teatro/Teatro.iml" filepath="$PROJECT_DIR$/App/Teatro/Teatro.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/pruebas.iml" filepath="$PROJECT_DIR$/.idea/pruebas.iml" />
+    </modules>
+  </component>
+</project>
