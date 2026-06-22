@@ -13,11 +13,20 @@ public class Main {
             System.out.println(v);
             System.out.println("Antiguedad: " + v.calcularAntiguedad() + " años");
 
+            /*
             if (v instanceof IElectrico e) {
                 e.cargarEnergia();
             } else if (v instanceof ICombustion c) {
                 c.recargarCombustible();
             }
+            */
+
+            if (v instanceof IElectrico) {
+                ((IElectrico) v).cargarEnergia();
+            } else {
+                ((ICombustion) v).recargarCombustible();
+            }
+
             System.out.println();
         }
     }
